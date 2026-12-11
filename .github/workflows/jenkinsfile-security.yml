@@ -1,0 +1,27 @@
+name: Jenkinsfile credential safety
+
+on:
+  push:
+    paths:
+      - Jenkinsfile
+      - tests/test_jenkinsfile_security.py
+      - .github/workflows/jenkinsfile-security.yml
+  pull_request:
+    paths:
+      - Jenkinsfile
+      - tests/test_jenkinsfile_security.py
+      - .github/workflows/jenkinsfile-security.yml
+
+permissions:
+  contents: read
+
+jobs:
+  credential-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run Jenkinsfile security regression tests
+        run: python -m unittest discover -s tests -v
